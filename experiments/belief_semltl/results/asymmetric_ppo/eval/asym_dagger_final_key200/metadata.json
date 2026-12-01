@@ -1,0 +1,38 @@
+{
+  "run": [
+    "asym_dagger_s7",
+    "asym_dagger_s8",
+    "asym_dagger_s9"
+  ],
+  "steps": [
+    "final"
+  ],
+  "monitor": "gru",
+  "tracker_path": "experiments/belief_semltl/models/dagger/full/learned_estimator.eqx",
+  "model_seeds": [
+    7,
+    8,
+    9
+  ],
+  "key_base": 200,
+  "num_episodes": 16,
+  "noise_levels": [
+    0.0,
+    0.1,
+    0.3
+  ],
+  "formula_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+  ],
+  "layout_pool": "test",
+  "deterministic_policy": false,
+  "pairing": "pretrained and fine-tuned share run keys; trajectories diverge once actions differ"
+}

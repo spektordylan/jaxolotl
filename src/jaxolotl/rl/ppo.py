@@ -97,15 +97,7 @@ class PPO(RLAlgorithm):
         """Train the model using PPO."""
 
         # Initialize optimizer and training state
-        optim = optax.chain(
-            optax.clip_by_global_norm(self.config.max_grad_norm),
-            optax.adam(
-                learning_rate=(
-                    self.linear_schedule if self.config.anneal_lr else self.config.lr
-                ),
-                eps=self.config.adam_eps,
-            ),
-        )
+        optim = self.make_optimizer(model)
         train_state = TrainState.create(model, optim)
         curriculum_state = self.curriculum_manager.init_state()
 
@@ -187,6 +179,20 @@ class PPO(RLAlgorithm):
         carry, _ = eqx_utils.filter_scan(callback_iter, carry, None, num_callbacks)
         train_state = carry[0]
         return train_state.model
+
+    def make_optimizer(self, model: ActorCritic) -> optax.GradientTransformation:
+        """Build the optimizer. Subclasses may override this, e.g. to use
+        per-parameter learning rates."""
+        del model
+        return optax.chain(
+            optax.clip_by_global_norm(self.config.max_grad_norm),
+            optax.adam(
+                learning_rate=(
+                    self.linear_schedule if self.config.anneal_lr else self.config.lr
+                ),
+                eps=self.config.adam_eps,
+            ),
+        )
 
     def linear_schedule(self, count):
         end_timesteps = (

@@ -1,6 +1,6 @@
 # SemLTL under uncertain propositions — chronological experiment log
 
-**Created:** 2026-11-24. **Updated:** 2026-11-27 (UTC). **Status:** Phase 1 complete; GRU-MAP, learned-belief aggregation, empirical-prior filtering, and one-round DAgger evaluated. Residual oracle distillation is documented separately on its experiment branch. Research log, not a final claims section. Update this file as new experiments finish; do not replace negative results with later positive results. This log is intended to support the December 4 project report and presentation.
+**Created:** 2026-11-24. **Updated:** 2026-12-01. **Status:** Phase 1 complete; GRU-MAP, learned-belief aggregation, empirical-prior filtering, and one-round DAgger evaluated; Phase 3 asymmetric PPO fine-tuning evaluated (Milestone 10). Residual oracle distillation is documented separately on its experiment branch. Research log, not a final claims section. Update this file as new experiments finish; do not replace negative results with later positive results. This log is intended to support the December 4 project report and presentation.
 
 ## Research question and controlled environment
 
@@ -186,3 +186,29 @@ The following results were **reported from full closed-loop runs in the user's J
 3. Phase 1's oracle success of `84.58%` and gap of `27.50 pp` came from a different **ten-seed** experiment. Do **not** combine it quantitatively with this three-seed Phase 2 hard baseline without a matched oracle rerun.
 4. The GRU checkpoint was chosen using the same seed cohort later used for evaluation, so this is **not** an independently held-out test; only nine epsilon-free formulas were evaluated; the frozen actor itself still receives the ordinary grid (which includes true current-cell letter channels). At p=0, equality is imposed via the tracker bypass rather than learned perfect inference. With only three policy-seed units, seed-level CIs are wide and do not establish transfer across formulas/layouts.
 5. The original Phase 1 plan and the Phase 2 implementation handoff above are **historical snapshots**; their statements about future learned interventions/no runtime results are superseded by these completed records. Results are preserved as reported in the CLI; numeric tables here were not independently reloaded from the user's latest local CSV files.
+
+## Phase 3 — actor fine-tuning (2026-11-30 to 2026-12-01)
+
+### Milestone 10 — asymmetric PPO fine-tuning of the SemLTL actor (completed)
+
+- **Question:** Phases 1–2 kept the actor frozen. Does PPO fine-tuning under proposition noise, with a critic that sees the true automaton state during training, improve success beyond the frozen actor and beyond DAgger GRU-MAP?
+- **Run on a different machine** (Apple M5 Pro, CPU JAX 0.7.2). Gate: the Phase 2 evaluator reproduced `results/learned_estimator/full/episodes.csv` and `results/dagger/full/original/episodes.csv` **bit-exactly** (all 1,296 episodes). All numbers below use the same seeds (7–9), formulas, 16 episodes and run keys (`key(200)`) as Phase 2, so they pair episode-by-episode with the Phase 2 hard and DAgger rows.
+- **Method:** pretrained `SemLTLModel` actor conditioned on the deployable monitor's state (hard noisy monitor, or the DAgger GRU-MAP tracker); pretrained critic MLP fed the **true** automaton-state embedding during training only (`AsymmetricNoisyLDBAWrapper`). Critic gradients stop at the critic MLP. Unit tests confirm actor outputs are bit-identical when the critic input is zeroed or randomized (handoff Gate 1).
+- **Training:** the 9 evaluation formulas on the **train** layout pool (evaluation uses the test pool); per-episode noise drawn from {0, .1, .3}; 3.02M steps per seed; actor lr 5e-5, critic lr 3e-4, clip 0.1, 15% critic warmup (actor frozen), grid encoder frozen; other PPO settings as pretraining (16 envs × 128 steps, 8 minibatches, 8 epochs, γ .94, λ .95, entropy .05). One process per seed.
+- **Controls:** `clean_hard` (same fine-tuning, no noise; separates formula-specific training from noise robustness), `sym_hard` (critic sees the noisy state; tests the privileged critic), and the fine-tuned actors re-deployed with the DAgger tracker.
+
+| Actor | Tracker at test | p=0 | p=.10 | p=.30 |
+|---|---|---:|---:|---:|
+| Frozen (Phase 2) | hard | 0.8449 | 0.7593 | 0.5602 |
+| Frozen (Phase 2) | DAgger | 0.8449 | 0.7870 | 0.6620 |
+| Fine-tuned, no noise (`clean_hard`) | hard | 0.9792 | 0.8495 | 0.6644 |
+| Fine-tuned with noise (`asym_hard`) | hard | 0.9792 | 0.8819 | 0.6968 |
+| Fine-tuned with noise, noisy-state critic (`sym_hard`) | hard | 0.9537 | 0.8565 | 0.7014 |
+| Fine-tuned with noise on DAgger input (`asym_dagger`) | DAgger | 0.9514 | 0.8912 | 0.7407 |
+| `clean_hard` actor | DAgger | 0.9792 | 0.8773 | 0.7477 |
+| `asym_hard` actor | DAgger | 0.9792 | 0.8912 | 0.7685 |
+
+- **Seed-paired effects (pp, 95% t CI, n=3 seeds):** noise in training (`asym_hard − clean_hard`) **+3.2 [+1.3, +5.2] at p=.10** and +3.2 [−3.9, +10.4] at p=.30. True-state vs noisy-state critic (`asym_hard − sym_hard`) −0.5 [−7.4, +6.5] at p=.30. `asym_hard − frozen DAgger` +3.5 [−11.6, +18.5] at p=.30. `asym_dagger − frozen DAgger` +7.9 [+1.3, +14.4] at p=.30, but `asym_dagger − (clean_hard actor + DAgger)` −0.7 [−10.3, +8.9].
+- **Interpretation:** (1) Most of the gain comes from extra training on the 9 evaluation formulas: the no-noise control alone gains +13.4 pp at p=0 and +10.4 pp at p=.30. (2) Training with noise adds a small further gain (≈+3 pp; resolved at p=.10, not at p=.30). (3) The privileged critic showed no measurable benefit. (4) The p=0→p=.30 drop stays ≈28–31 pp for hard-input actors (frozen 28.5, `clean_hard` 31.5, `asym_hard` 28.2): fine-tuning raises the level, not noise robustness. (5) A fine-tuned actor plus the DAgger tracker gives the best observed p=.30 success (0.74–0.77). (6) Hard-input fine-tuning does **not clearly** beat DAgger GRU-MAP at p=.30, so the handoff's scaling condition is not met.
+- **Limitations:** 3 policy seeds; training formulas = evaluation formulas (only layouts and keys are held out; other formulas not measured, forgetting possible); the actor sees the full LetterWorld grid as in all earlier phases; critic conditions on the true state only (not on the actor's perceived state).
+- **Artifacts:** `ASYMMETRIC_PPO_README.md`; code `train_asymmetric_ppo.py`, `asymmetric_ppo.py`, `run_asymmetric_ppo_eval.py`, `summarize_asymmetric_ppo.py`, `plot_asymmetric_ppo.py`, `src/jaxolotl/alg/sem_ltl/wrappers/asymmetric_noisy_ldba_wrapper.py` (+ test), `src/jaxolotl/alg/sem_ltl/model/asymmetric_model.py`; results `results/asymmetric_ppo/{eval,figures,phase2_repro}/`; checkpoints `results/asymmetric_ppo/training_runs/<arm>_s<seed>/ (metadata, train_log, final checkpoints; intermediate checkpoints kept locally, not committed)`.
