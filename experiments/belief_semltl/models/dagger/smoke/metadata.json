@@ -1,0 +1,31 @@
+{
+  "method": "one DAgger data aggregation iteration; fixed-epoch finetuning",
+  "original_model": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/full/learned_estimator.eqx",
+  "original_model_sha256": "3f9270e88fd77163c0cd374a1a1dc946a31dba2ae2969d5e94ea5a82c67f564d",
+  "original_data": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/data/trajectories/smoke/train.npz",
+  "original_data_sha256": "4192d9d645d8c137b21ef97f74926d5570ae90e5aae63a38c65c2dfdcd4d78ec",
+  "dagger_data": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/data/dagger/smoke/train.npz",
+  "dagger_data_sha256": "2e4b971b3a394bc96abf4c104363ae79ef5e35b1e9a0904928dd2e2a036c0494",
+  "old_trajectories": 32,
+  "on_policy_trajectories": 16,
+  "epochs": 3,
+  "batch_size": 64,
+  "learning_rate": 0.0001,
+  "optimizer": "new AdamW state; frozen actor unchanged; all GRU weights fine-tuned",
+  "checkpoint_selection": "fixed final epoch; no evaluation-set selection",
+  "seed": 102,
+  "train_loss_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2095874547958374
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.197037935256958
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.1848151683807373
+    }
+  ]
+}

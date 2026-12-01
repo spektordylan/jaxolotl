@@ -1,0 +1,31 @@
+{
+  "method": "GRU MAP versus weighted frozen actor action probabilities",
+  "git_revision_at_run": "c20bd79252d5b14b89af604838e145a7d3ccf540",
+  "checkpoint": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/full/learned_estimator.eqx",
+  "top_k": 3,
+  "alpha": 1.0,
+  "model_seeds": [
+    7,
+    8
+  ],
+  "formula_indices": [
+    0,
+    3
+  ],
+  "noise_probabilities": [
+    0.0,
+    0.3
+  ],
+  "num_episodes_per_condition": 4,
+  "deterministic": false,
+  "run_key": "200 folded with pretrained model seed, formula index, noise * 1000000",
+  "leakage": "true LDBA state only for scoring, no true propositions in GRU or aggregation",
+  "limitations": [
+    "Only epsilon-free LetterWorld with four discrete physical actions is supported.",
+    "Original frozen actor sees unmasked LetterWorld spatial grid, as before.",
+    "Checkpoint was selected using archived 7..9 validation seeds, not an independent test.",
+    "Different policy actions yield different closed-loop trajectories despite shared reset keys.",
+    "Top-k renormalizes posterior mass, and GRU probabilities are not calibrated by this study.",
+    "95% intervals use pretrained policy seeds, not individual episodes, as replicates."
+  ]
+}

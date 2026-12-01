@@ -1,0 +1,32 @@
+{
+  "method": "paired GRU+DAgger vs frozen-actor oracle distilled residual",
+  "dagger_model": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/dagger/full/learned_estimator.eqx",
+  "dagger_model_sha256": "860106745c899e8737be3ae73a0c032e5ee788843ecb5ec0d821e2effc002421",
+  "adapter": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/distillation/full/residual.eqx",
+  "adapter_sha256": "33787fa34a085b29e1387eedc6f18a66ade8bed19a8fa7cd4695f8291b8e3678",
+  "git_revision": "70824e8575283c5368159537ac1a416c0f02d839",
+  "noise_levels": [
+    0.0,
+    0.1,
+    0.3
+  ],
+  "formula_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+  ],
+  "model_seeds": [
+    7,
+    8,
+    9
+  ],
+  "episodes_per_condition": 16,
+  "run_key": "200 folded with seed, formula_idx, round(p*1e6)",
+  "limitations": "3 evaluation policy seeds; original GRU checkpoint selected on 7..9; exploratory CI"
+}

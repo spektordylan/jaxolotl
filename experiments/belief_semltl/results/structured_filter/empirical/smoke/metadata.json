@@ -1,0 +1,31 @@
+{
+  "method": "empirical",
+  "git_revision": "c20bd79252d5b14b89af604838e145a7d3ccf540",
+  "prior_file": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/structured_filter/empirical_prior.json",
+  "prior_provenance": "ARCHIVED ORDER ASSUMPTION: seed(7), formula(9), noise(3), episodes(32); p=0 blocks",
+  "proposition_checkpoint": null,
+  "gru_map_checkpoint": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/full/learned_estimator.eqx",
+  "model_seeds": [
+    7,
+    8
+  ],
+  "formula_indices": [
+    0,
+    3
+  ],
+  "noise_levels": [
+    0.0,
+    0.3
+  ],
+  "episodes_per_condition": 4,
+  "deterministic_policy": false,
+  "paired_keys": "200 folded with seed, original formula index, scaled noise",
+  "evaluation_note": "Seed-level inference only; checkpoint selection on archived validation seeds 7..9",
+  "limitations": [
+    "State belief update assumes conditional factorization of proposition evidence.",
+    "Independent proposition marginal ignores latent position and state correlations.",
+    "Only epsilon-free formulas are evaluated.",
+    "The frozen actor still receives the unmodified spatial grid.",
+    "Policy-induced trajectories differ after action divergence."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "method": "frozen-actor oracle policy distillation with zero-init residual",
+  "dataset": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/data/distillation/full/train.npz",
+  "dataset_sha256": "555cfd5187578ee8dd328bc50c0b6b7eac87d73ff2b6a110905ffacea7fe6100",
+  "dagger_model": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/dagger/full/learned_estimator.eqx",
+  "dagger_model_sha256": "860106745c899e8737be3ae73a0c032e5ee788843ecb5ec0d821e2effc002421",
+  "hidden_dim": 64,
+  "semantic_dim": 762,
+  "max_delta": 1.0,
+  "epochs": 2,
+  "batch_size": 64,
+  "lr": 0.0003,
+  "l2_residual": 0.0001,
+  "seed": 112,
+  "policy_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "loss_history": [
+    {
+      "epoch": 1,
+      "total_loss": 0.3762482027683792,
+      "teacher_KL": 0.3759300760796358,
+      "residual_penalty": 0.00031812591534562356
+    },
+    {
+      "epoch": 2,
+      "total_loss": 0.3305302454351351,
+      "teacher_KL": 0.329875528170117,
+      "residual_penalty": 0.0006547178197471457
+    }
+  ],
+  "model_selection": "fixed final epoch, no evaluation tuning",
+  "frozen": "pretrained SemLTL actors and DAgger GRU; only adapter updated",
+  "intervention": "z = projection(e(q_map)+r(hidden)) = projection(e(q_map))+W*r(hidden)",
+  "limitations": [
+    "Teacher acts with true automaton state and ordinary LetterWorld raw grid",
+    "No direct closed-loop reward optimization; objective is teacher action KL",
+    "Original GRU checkpoint was previously selected using seeds 7..9",
+    "No epsilon-transition formulas supported"
+  ]
+}

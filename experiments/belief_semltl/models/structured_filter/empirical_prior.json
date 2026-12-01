@@ -1,0 +1,36 @@
+{
+  "assignment_probabilities": [
+    0.052528854726392134,
+    0.04927592106214308,
+    0.05036023228355943,
+    0.06161297318136912,
+    0.04513144261584058,
+    0.047492831498036195,
+    0.048022939206284185,
+    0.03409556396231416,
+    0.03542083323293414,
+    0.02734873858461242,
+    0.042770053733644973,
+    0.03146912122599455,
+    0.474470494686875
+  ],
+  "counts": [
+    2179,
+    2044,
+    2089,
+    2556,
+    1872,
+    1970,
+    1992,
+    1414,
+    1469,
+    1134,
+    1774,
+    1305,
+    19690
+  ],
+  "n_training_steps": 41488,
+  "pseudocount": 1.0,
+  "provenance": "ARCHIVED ORDER ASSUMPTION: seed(7), formula(9), noise(3), episodes(32); p=0 blocks",
+  "source": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/data/trajectories/full/train.npz"
+}

@@ -1,0 +1,36 @@
+{
+  "method": "frozen-actor oracle policy distillation with zero-init residual",
+  "dataset": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/data/distillation/smoke/train.npz",
+  "dataset_sha256": "0ee208eb5b7fc76e685f540e09941704c35d712b23c5a95a2b3b1b5864e2c2fc",
+  "dagger_model": "/home/dilab/Desktop/SemLTL/jaxolotl/experiments/belief_semltl/models/dagger/smoke/learned_estimator.eqx",
+  "dagger_model_sha256": "68061f7ffc6145d81068e7b10d9c21f5964a22e86e392a7c8881ee94fec2d6fd",
+  "hidden_dim": 64,
+  "semantic_dim": 762,
+  "max_delta": 1.0,
+  "epochs": 1,
+  "batch_size": 16,
+  "lr": 0.0003,
+  "l2_residual": 0.0001,
+  "seed": 112,
+  "policy_seeds": [
+    0,
+    1
+  ],
+  "loss_history": [
+    {
+      "epoch": 1,
+      "total_loss": 0.8123175799846649,
+      "teacher_KL": 0.8122249779601892,
+      "residual_penalty": 9.259610927377555e-05
+    }
+  ],
+  "model_selection": "fixed final epoch, no evaluation tuning",
+  "frozen": "pretrained SemLTL actors and DAgger GRU; only adapter updated",
+  "intervention": "z = projection(e(q_map)+r(hidden)) = projection(e(q_map))+W*r(hidden)",
+  "limitations": [
+    "Teacher acts with true automaton state and ordinary LetterWorld raw grid",
+    "No direct closed-loop reward optimization; objective is teacher action KL",
+    "Original GRU checkpoint was previously selected using seeds 7..9",
+    "No epsilon-transition formulas supported"
+  ]
+}
