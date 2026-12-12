@@ -1,0 +1,10 @@
+formula_idx,hard,gru_dagger,finetuned_gru_dagger,oracle,hard_violation,finetuned_gru_dagger_violation,oracle_violation,episodes,tracker_share_of_gap_closed,false_done_rate_10_seeds,formula
+0,72.92,83.33,89.58,100.0,0.0,0.0,0.0,48,38.46,23.12,"a (c before b), and d"
+1,64.58,75.0,81.25,91.67,27.08,6.25,8.33,48,38.46,11.88,"avoid f until d, then b"
+2,85.42,95.83,97.92,100.0,0.0,0.0,0.0,48,71.43,46.88,3 parallel sequences
+3,68.75,75.0,83.33,95.83,10.42,2.08,4.17,48,23.08,20.0,"nested until (b, d, f)"
+4,16.67,27.08,45.83,54.17,66.67,10.42,45.83,48,27.78,5.62,"always avoid k, l + 4 letters"
+6,93.75,97.92,100.0,100.0,0.0,0.0,0.0,48,66.67,20.62,branch on a or l
+7,37.5,37.5,66.67,87.5,0.0,0.0,0.0,48,0.0,45.0,8-letter sequence
+8,12.5,29.17,45.83,70.83,52.08,12.5,25.0,48,28.57,16.25,always avoid l + 6 letters
+9,52.08,75.0,81.25,79.17,37.5,18.75,20.83,48,84.62,7.5,avoid 5 letters until l
